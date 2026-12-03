@@ -24,7 +24,7 @@ from pymongo import ReturnDocument, UpdateMany
 # कस्टमाइज्ड कोर यूटिल्स और कन्फर्म कंट्रोल्स इम्पोर्ट्स
 from utils import temp, get_size, is_premium, get_duration_str
 from stream_security import sign_params, STREAM_TTL, verify
-from info import BIN_CHANNEL, ADMINS, BOT_TOKEN, MAX_WEB_RESULTS, MAX_THUMB_CACHE, IS_PREMIUM, MEDIA_STORAGE_CHANNEL
+from info import BIN_CHANNEL, ADMINS, BOT_TOKEN, MAX_WEB_RESULTS, MAX_THUMB_CACHE, IS_PREMIUM, MEDIA_STORAGE_CHANNEL, WEB_GRID_CSS
 # यहाँ db_stats के लिए 'db as filter_db' ऐड किया गया है
 from database.ia_filterdb import COLLECTIONS, FILE_COLLECTIONS, groups, group_seq, group_search_cursors, get_files_by_ids, find_phrase_files, search_groups, get_groups_by_ids, get_search_results, get_recent_files, db as filter_db, delete_single_file, build_media_meta, doc_resolution_text, msg_media, FILE_PROJECTION, FILE_PROJECTION_SCORED, GROUP_PROJECTION, _build_regex, _strict_text_query, build_query_filter, build_actor_search_filter, unpack_new_file_id
 from web.utils.custom_dl import TGCustomYield
@@ -3355,5 +3355,6 @@ async def miniapp_page(req):
         html_src = f.read()
     html_src = (html_src.replace("__DEFAULT_MEDIA_MODE__", DEFAULT_MEDIA_MODE).replace("__MEDIA_CARD_JS__", MEDIA_CARD_JS)
                 .replace("__BRAND_CSS__", BRAND_CSS).replace("__BRAND_MARKUP__", BRAND_MARKUP)
-                .replace("__PLAYER_UI__", PLAYER_UI))
+                .replace("__PLAYER_UI__", PLAYER_UI)
+                .replace("__MINI_GRID_CSS__", WEB_GRID_CSS.replace(".res-grid", ".rg")))
     return web.Response(text=html_src, content_type="text/html", charset="utf-8")

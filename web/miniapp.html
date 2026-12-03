@@ -53,12 +53,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-
 .main{padding:12px 12px 0;max-width:1500px;margin:0 auto;width:100%}
 /* 🖥️ desktop: search bar + filters chhote rakho, poore screen pe mat phailao */
 @media(min-width:700px){.sr{max-width:600px}.fi{max-width:600px}}
-.rg{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:24px}
-@media(min-width:480px){.rg{grid-template-columns:repeat(2,1fr);gap:10px}}
-@media(min-width:700px){.rg{grid-template-columns:repeat(3,1fr);gap:12px}}
-@media(min-width:950px){.rg{grid-template-columns:repeat(4,1fr);gap:14px}}
-@media(min-width:1250px){.rg{grid-template-columns:repeat(5,1fr);gap:14px}}
-@media(min-width:1600px){.rg{grid-template-columns:repeat(6,1fr);gap:16px}}
+/* Grid density is configured in info.py (mobile 1 / desktop 3 by default). */
+__MINI_GRID_CSS__
 .rg.mn .pb{display:none}
 
 /* file card */

@@ -147,6 +147,33 @@ MAX_BOT_RESULTS = int(environ.get("MAX_BOT_RESULTS", 12))
 MAX_WEB_RESULTS = int(environ.get("MAX_WEB_RESULTS", 21)) 
 
 # ─────────────────────────────────────────────
+# 🎬 WEB / MINI APP VIDEO GRID DENSITY
+# मोबाइल पर 1 row में 1 वीडियो और डेस्कटॉप पर 1 row में 3 वीडियो।
+# चाहें तो environment variables से बदला जा सकता है।
+# ─────────────────────────────────────────────
+def _grid_int(key, default, low, high):
+    try:
+        value = int(environ.get(key, default))
+    except (TypeError, ValueError):
+        logger.warning("⚠️ %s invalid; using default %s", key, default)
+        return default
+    if not low <= value <= high:
+        logger.warning("⚠️ %s out of range (%s-%s); using default %s", key, low, high, default)
+        return default
+    return value
+
+GRID_MOBILE_COLUMNS = _grid_int("GRID_MOBILE_COLUMNS", 1, 1, 6)
+GRID_DESKTOP_COLUMNS = _grid_int("GRID_DESKTOP_COLUMNS", 3, 1, 6)
+GRID_DESKTOP_BREAKPOINT = _grid_int("GRID_DESKTOP_BREAKPOINT", 768, 320, 1920)
+
+WEB_GRID_CSS = (
+    f".res-grid{{display:grid;grid-template-columns:repeat({GRID_MOBILE_COLUMNS},minmax(0,1fr));"
+    "gap:4px;margin-bottom:24px}\n"
+    f"@media(min-width:{GRID_DESKTOP_BREAKPOINT}px){{.res-grid{{grid-template-columns:"
+    f"repeat({GRID_DESKTOP_COLUMNS},minmax(0,1fr));gap:14px}}}}\n"
+)
+
+# ─────────────────────────────────────────────
 # ⏳ TIMERS ENGINE (सेंट्रलाइज्ड कस्टमाइजेबल टाइमर्स)
 # ─────────────────────────────────────────────
 PM_FILE_DELETE_TIME = int(environ.get("PM_FILE_DELETE_TIME", 600)) 

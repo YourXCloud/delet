@@ -5,7 +5,7 @@ import html
 import ipaddress
 import orjson
 from aiohttp import web
-from info import ADMINS
+from info import ADMINS, WEB_GRID_CSS
 from utils import temp
 from database.users_chats_db import db as user_db, web_db
 from web.player_assets import PLAYER_UI
@@ -189,8 +189,8 @@ CSS = """
 .light .btn-del:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 
 /* ── MASTER UNIVERSAL ASSET CARD & GRID (DRY OPTIMIZED & NEW ANIMATIONS) ── */
-.res-grid{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:24px}
-@media(min-width:600px){.res-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+/* Column density is configured in info.py (mobile 1 / desktop 3 by default). */
+__WEB_GRID_CSS__
 .res-grid.mode-none .poster-box{display:none}
 
 /* ✅ NEW PREMIUM 3D HOVER EFFECT - Global For All Pages */
@@ -811,7 +811,7 @@ _HEAD_PRE = '<!DOCTYPE html><html><head>'
 _HEAD_POST = (
     '</title><meta name="viewport" content="width=device-width,initial-scale=1">'
     '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">'
-    f'<style>{CSS}{BRAND_CSS}</style>'
+    f'<style>{CSS.replace("__WEB_GRID_CSS__", WEB_GRID_CSS)}{BRAND_CSS}</style>'
     '<script src="https://cdn.jsdelivr.net/npm/cropperjs@2.3.1/dist/cropper.min.js"></script>'
     f'<script>{MEDIA_CARD_JS}{JS}</script></head>'
 )
